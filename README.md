@@ -1,42 +1,50 @@
-# 🧮 mathFunction.py
+# mathFunction.py
 
-> A production-grade Python mathematics utility library — zero dependencies, fully typed, battle-tested.
+A production-grade Python mathematics utility library — zero dependencies, fully typed, battle-tested.
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
-![Version](https://img.shields.io/badge/version-2.0.0-green)
-![License](https://img.shields.io/badge/license-MIT-yellow)
-![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
+- Python 3.8+
+- Version 2.0.0
+- License: MIT
+- stdlib only (math, statistics, functools)
 
 ---
 
-## 📦 Installation
+## Installation
 
-No external packages required. Just place `mathFunction.py` in your project folder and import it.
+No external packages required. Requires Python 3.8+.
 
+**Option 1 — Copy the file (simplest):**
 ```bash
-python --version   # 3.8+ required
-# No pip install needed — stdlib only
+# Just place mathFunction.py in your project folder
+python --version   # make sure it's 3.8+
+```
+
+**Option 2 — Clone the repo:**
+```bash
+git clone https://github.com/bhartariasbs-arch/Math-Function-Library-ALL-FOR-ONE-USE.git
+cd Math-Function-Library-ALL-FOR-ONE-USE
 ```
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```python
 import mathFunction as mf
 
-mf.add(3, 5)                        # → 8
-mf.divide(10, 4)                    # → 2.5
-mf.circle_area(7)                   # → 153.938...
-mf.hypotenuse_length(3, 4)          # → 5.0
-mf.mean([1, 2, 3, 4, 5])           # → 3.0
-mf.is_prime(17)                     # → True
-mf.fibonacci(10)                    # → 55
+mf.add(3, 5)                        # 8
+mf.divide(10, 4)                    # 2.5
+mf.circle_area(7)                   # 153.938...
+mf.hypotenuse_length(3, 4)          # 5.0
+mf.mean([1, 2, 3, 4, 5])           # 3.0
+mf.is_prime(17)                     # True
+mf.fibonacci(10)                    # 55
+mf.celsius_to_fahrenheit(100)       # 212.0
 ```
 
 ---
 
-## 🗂️ Module Overview
+## Module Overview
 
 | Category | Functions |
 |---|---|
@@ -52,12 +60,12 @@ mf.fibonacci(10)                    # → 55
 
 ---
 
-## 🔥 What Makes This Industry-Level
+## Features
 
-### ✅ Custom Exception Hierarchy
+### Custom Exception Hierarchy
 
 ```python
-from mathFunction import DivisionByZeroError
+from mathFunction import DivisionByZeroError, InvalidInputError
 
 try:
     result = mf.divide(10, 0)
@@ -74,7 +82,7 @@ except DivisionByZeroError as e:
 | `InvalidInputError` | Wrong type passed |
 | `EmptyDataError` | Statistics function gets empty list |
 
-### ✅ Full Type Hints (mypy-compatible)
+### Full Type Hints (mypy-compatible)
 
 ```python
 def divide(num1: Number, num2: Number) -> float: ...
@@ -82,15 +90,22 @@ def mean(data: Sequence[Number]) -> float: ...
 def is_prime(n: int) -> bool: ...
 ```
 
-### ✅ Input Validation
+### Input Validation
 
 ```python
-mf.add("hello", 5)               # InvalidInputError
-mf.circle_area(-3)                # DomainError
-mf.perimeter_triangle(1, 2, 100) # DomainError: triangle inequality fails
+mf.add("hello", 5)               # raises InvalidInputError
+mf.circle_area(-3)                # raises DomainError
+mf.perimeter_triangle(1, 2, 100) # raises DomainError (triangle inequality)
 ```
 
-### ✅ Backward-Compatible Aliases
+### Population vs Sample Statistics
+
+```python
+mf.variance(data)                   # population variance (default)
+mf.variance(data, population=False) # sample variance (Bessel's correction)
+```
+
+### Backward-Compatible Aliases
 
 ```python
 mf.circleArea(7)    # alias for circle_area
@@ -98,18 +113,11 @@ mf.isPrime(17)      # alias for is_prime
 mf.underRoot(25)    # alias for square_root
 ```
 
-### ✅ Population vs Sample Statistics
-
-```python
-mf.variance(data)                   # population σ² (default)
-mf.variance(data, population=False) # sample s² (Bessel's correction)
-```
-
 ---
 
-## 📋 Full API Reference
+## Full API Reference
 
-### ➕ Arithmetic
+### Arithmetic
 ```python
 mf.add(num1, num2)
 mf.subtract(num1, num2)
@@ -119,7 +127,7 @@ mf.modulus(num1, num2)
 mf.absolute(num)
 ```
 
-### 🔢 Powers & Roots
+### Powers & Roots
 ```python
 mf.square(num)
 mf.cube(num)
@@ -128,7 +136,7 @@ mf.square_root(num)
 mf.nth_root(num, n)
 ```
 
-### 📈 Logarithms
+### Logarithms
 ```python
 mf.log(num)           # natural log
 mf.log(num, base)     # custom base
@@ -136,7 +144,7 @@ mf.log10(num)
 mf.log2(num)
 ```
 
-### 📐 Trigonometry *(angles in degrees)*
+### Trigonometry (angles in degrees)
 ```python
 mf.sine(angle)
 mf.cosine(angle)
@@ -147,7 +155,7 @@ mf.inverse_tangent(x)
 mf.hypotenuse_length(a, b)
 ```
 
-### ⭕ 2D Geometry
+### 2D Geometry
 ```python
 mf.circle_area(radius)
 mf.circle_circumference(radius)
@@ -162,7 +170,7 @@ mf.area_parallelogram(base, height)
 mf.perimeter_parallelogram(base, side)
 ```
 
-### 🌐 3D Geometry
+### 3D Geometry
 ```python
 mf.volume_sphere(radius)
 mf.surface_area_sphere(radius)
@@ -173,7 +181,7 @@ mf.volume_cuboid(l, w, h)
 mf.surface_area_cuboid(l, w, h)
 ```
 
-### 🔢 Number Theory
+### Number Theory
 ```python
 mf.factorial(n)
 mf.gcd(a, b)
@@ -183,7 +191,7 @@ mf.fibonacci(n)
 mf.is_perfect(n)
 ```
 
-### 📊 Statistics
+### Statistics
 ```python
 mf.mean(data)
 mf.median(data)
@@ -194,7 +202,7 @@ mf.standard_deviation(data)
 mf.standard_deviation(data, population=False)
 ```
 
-### 🔄 Unit Conversions
+### Unit Conversions
 ```python
 mf.celsius_to_fahrenheit(c)
 mf.fahrenheit_to_celsius(f)
@@ -206,10 +214,17 @@ mf.radians_to_degrees(rad)
 
 ---
 
-## ⚠️ Error Handling
+## Error Handling
 
 ```python
-from mathFunction import DivisionByZeroError, InvalidInputError, MathFunctionError
+from mathFunction import (
+    MathFunctionError,
+    DivisionByZeroError,
+    NegativeRootError,
+    DomainError,
+    InvalidInputError,
+    EmptyDataError,
+)
 
 try:
     result = mf.divide(a, b)
@@ -223,19 +238,33 @@ except MathFunctionError as e:
 
 ---
 
-## 📁 Recommended File Structure
+## Project Structure
 
 ```
-your_project/
-├── mathFunction.py    ← the library
-├── README.md          ← this file
-├── command.md         ← CLI command reference
-├── guide.md           ← step-by-step usage guide
-└── main.py            ← your application
+Math-Function-Library-ALL-FOR-ONE-USE/
+├── src/
+│   └── mathfunction/
+│       ├── __init__.py
+│       └── mathFunction.py
+├── pyproject.toml
+├── LICENCE.md
+└── README.md
 ```
 
 ---
 
-## 👤 Author
+## Contributing
 
-**Abhinav Bhartari** · Version `2.0.0` · Production Grade Release
+Contributions are welcome. Feel free to open an issue for bugs or feature requests, or submit a pull request with improvements.
+
+---
+
+## License
+
+MIT License — see [LICENCE.md](LICENCE.md) for details.
+
+---
+
+## Author
+
+Abhinav Bhartari — Version 2.0.0
