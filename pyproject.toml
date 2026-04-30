@@ -1,13 +1,13 @@
 [build-system]
 requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "mathfunction"
 version = "2.0.0"
 description = "A production-grade Python mathematics utility library — zero dependencies, fully typed, battle-tested."
 readme = "README.md"
-license = { file = "LICENCE.md" }
+license = { file = "LICENSE.md" }  # fixed spelling
 authors = [
     { name = "Abhinav Bhartari" }
 ]
@@ -40,11 +40,11 @@ dev = [
     "ruff>=0.4",
 ]
 
+[tool.setuptools]
+package-dir = {"" = "src"}
+
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-dir]
-"" = "src"
 
 [tool.mypy]
 strict = true
@@ -59,4 +59,4 @@ source = ["mathfunction"]
 
 [tool.ruff]
 target-version = "py38"
-line-length = 88
+line-length = 88 #including line spaces
